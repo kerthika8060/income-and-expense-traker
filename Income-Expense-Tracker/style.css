@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #090b16;
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(135deg, #17152f, #101a35);
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 1px solid #252746;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: #9298b5;
+    margin-top: 10px;
+}
+
+/* Main Container */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Sections */
+
+section {
+    background: #121526;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid #252a43;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #c4b5fd;
+}
+
+/* Summary Cards */
+
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 28px 20px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1c2140, #171b30);
+    border: 1px solid #303657;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #8b5cf6;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+}
+
+.card h3 {
+    color: #a5abc4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.card p {
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+/* Income Card */
+
+.card:nth-child(1) p {
+    color: #34d399;
+}
+
+/* Expense Card */
+
+.card:nth-child(2) p {
+    color: #fb7185;
+}
+
+/* Balance Card */
+
+.card:nth-child(3) p {
+    color: #60a5fa;
+}
+
+/* Form */
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+label {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: #1b2035;
+    color: white;
+    border: 1px solid #343b5a;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.2);
+}
+
+select option {
+    background: #1b2035;
+    color: white;
+}
+
+/* Buttons */
+
+button {
+    padding: 14px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button {
+    grid-column: span 2;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+/* Error Message */
+
+#errorMessage {
+    color: #fb7185;
+    grid-column: span 2;
+}
+
+/* Transaction History */
+
+#transactionList > div {
+    background: #1a2034;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #303854;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+#transactionList > div:hover {
+    border-color: #8b5cf6;
+}
+
+#transactionList h3 {
+    color: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+#transactionList p {
+    color: #a5abc4;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+#transactionList button {
+    background: #e54865;
+    padding: 9px 18px;
+    margin-top: 10px;
+}
+
+#transactionList button:hover {
+    background: #be123c;
+}
+
+#transactionList hr {
+    display: none;
+}
+
+.empty-message,
+#transactionList > p {
+    color: #9298b5;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101426;
+    color: #858ba5;
+    border-top: 1px solid #252a43;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .summary-container {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    form button,
+    #errorMessage {
+        grid-column: span 1;
+    }
+
+    .card p {
+        font-size: 23px;
+    }
+
+}
